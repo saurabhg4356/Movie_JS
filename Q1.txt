@@ -1,0 +1,8 @@
+Step1 :Create a folder Movie
+Step 2 : npm init -y
+Step 3 : install the Tpyescript
+npm i tpyescript
+Step 4 : run the command "tsc filename.ts" or "node filename.ts"
+
+const movieTitle = ["Sholay","Salaar","KGF","KGF2"]
+console.log(movieTitle)

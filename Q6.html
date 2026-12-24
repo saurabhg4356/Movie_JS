@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>snack order</h2>
+    <form action="">
+        Name :
+        <input type="text" id="name">
+        <br>
+        Price :
+        <input type="text" id="price">
+        <br>
+        Quantity :
+        <input type="text" id="quan">
+        <br>
+        <button type="submit" id="b1">Submit</button>
+    </form>
+</body>
+</html>
+
+
+<script>
+
+    const b1 = document.getElementById("b1")
+    b1.addEventListener("click", (evenet)=>{
+        evenet.preventDefault();
+        const name = document.getElementById("name").value
+        const price = document.getElementById("price").value
+        const quan = document.getElementById("quan").value
+        const namereg = /^[A-Za-z\s]+$/
+        const priceReg = /^[\d]+$/
+        const quanReg = /^[\d]+$/
+
+        if(!namereg.test(name)){
+            alert("Invalid name")
+        }
+        else if(!priceReg.test(price)){
+            alert("invalid price")
+        }
+        else if(!quanReg.test(quan)){
+            alert("Invalid Quantity")
+        }
+        else if(!price > 0){
+            alert("Price can't be zero")
+        }
+        else if(!quan > 0){
+            alert("quantity can't be zero")
+        }
+        else{
+            alert("Order placed successfully")
+        }
+        const order = [
+            name, price,quan
+        ]
+        localStorage.setItem("order",JSON.stringify(order))
+    })
+</script>
